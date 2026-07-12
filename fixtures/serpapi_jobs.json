@@ -1,0 +1,37 @@
+{
+  "search_metadata": {
+    "status": "Success"
+  },
+  "jobs_results": [
+    {
+      "title": "Service Desk Analyst I",
+      "company_name": "CDW",
+      "location": "Dallas-Fort Worth, TX",
+      "via": "via LinkedIn",
+      "description": "Join our service desk team supporting internal staff. Windows Server and Active Directory exposure required. CompTIA Security+ preferred. Veteran-friendly employer.",
+      "detected_extensions": {
+        "posted_at": "18 hours ago",
+        "salary": "$45,000 - $50,000 a year"
+      },
+      "job_id": "eyJqb2JfdGl0bGUiOiJTZXJ2aWNlIERlc2sgQW5hbHlzdCBJIn0=",
+      "apply_options": [
+        { "title": "CDW Careers", "link": "https://careers.cdw.com/jobs/service-desk-analyst-i" }
+      ]
+    },
+    {
+      "title": "Senior Network Engineer III",
+      "company_name": "AT&T",
+      "location": "Dallas-Fort Worth, TX",
+      "via": "via Indeed",
+      "description": "Lead architecture decisions for the core network engineering team. 8+ years experience required.",
+      "detected_extensions": {
+        "posted_at": "3 days ago",
+        "salary": "$135,000 - $160,000 a year"
+      },
+      "job_id": "eyJqb2JfdGl0bGUiOiJTZW5pb3IgTmV0d29yayBFbmdpbmVlciBJSUkifQ==",
+      "apply_options": [
+        { "title": "AT&T Careers", "link": "https://att.jobs/senior-network-engineer-iii" }
+      ]
+    }
+  ]
+}

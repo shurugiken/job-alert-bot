@@ -1,0 +1,14 @@
+[Unit]
+Description=job-alert-bot: poll job sources and send Telegram digest
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/job-alert-bot
+ExecStart=/usr/bin/python3 /root/job-alert-bot/main.py
+EnvironmentFile=/root/job-alert-bot/.env
+User=root
+
+[Install]
+WantedBy=multi-user.target

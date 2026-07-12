@@ -1,0 +1,38 @@
+{
+  "LanguageCode": "EN",
+  "SearchParameters": {
+    "Keyword": "help desk",
+    "LocationName": "Dallas, Texas"
+  },
+  "SearchResult": {
+    "SearchResultCount": 1,
+    "SearchResultCountAll": 1,
+    "SearchResultItems": [
+      {
+        "MatchedObjectId": "789456200",
+        "MatchedObjectDescriptor": {
+          "PositionID": "DE-99887-DAL",
+          "PositionTitle": "IT Support Technician",
+          "OrganizationName": "Department of the Air Force",
+          "PositionLocationDisplay": "Fort Worth, Texas",
+          "PositionRemuneration": [
+            {
+              "MinimumRange": "42000.00",
+              "MaximumRange": "51000.00",
+              "RateIntervalCode": "Per Year"
+            }
+          ],
+          "PublicationStartDate": "2026-07-10",
+          "ApplicationCloseDate": "2026-07-25",
+          "PositionURI": "https://www.usajobs.gov/job/789456200",
+          "UserArea": {
+            "Details": {
+              "JobSummary": "Entry-level IT support technician role providing desktop support, Windows Server administration assistance, and M365 troubleshooting to base personnel.",
+              "HiringPath": ["Veterans"]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

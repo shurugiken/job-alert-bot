@@ -1,0 +1,26 @@
+{
+  "results": [
+    {
+      "id": "4567891230",
+      "title": "Desktop Support Technician - Junior",
+      "company": { "display_name": "Crown Castle" },
+      "location": { "display_name": "Chicago, IL", "area": ["US", "Illinois", "Chicago"] },
+      "salary_min": 46000.0,
+      "salary_max": 52000.0,
+      "created": "2026-07-09T14:32:00Z",
+      "redirect_url": "https://www.adzuna.com/land/ad/4567891230",
+      "description": "Provide desktop support and troubleshooting for end users. A+ or Network+ certification a plus. ServiceNow ticketing experience preferred."
+    },
+    {
+      "id": "4567891231",
+      "title": "Warehouse Associate - Overnight",
+      "company": { "display_name": "Amazon" },
+      "location": { "display_name": "Chicago, IL", "area": ["US", "Illinois", "Chicago"] },
+      "salary_min": 38000.0,
+      "salary_max": 41000.0,
+      "created": "2026-07-08T09:00:00Z",
+      "redirect_url": "https://www.adzuna.com/land/ad/4567891231",
+      "description": "Pick, pack, and ship warehouse duties on overnight shift."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "LanguageCode": "EN",
+  "SearchParameters": {
+    "Keyword": "help desk",
+    "LocationName": "Chicago, Illinois"
+  },
+  "SearchResult": {
+    "SearchResultCount": 2,
+    "SearchResultCountAll": 2,
+    "SearchResultItems": [
+      {
+        "MatchedObjectId": "789456100",
+        "MatchedObjectDescriptor": {
+          "PositionID": "DE-12345-CHI",
+          "PositionTitle": "IT Specialist (Customer Support) Help Desk",
+          "OrganizationName": "Department of Veterans Affairs",
+          "PositionLocationDisplay": "Chicago, Illinois",
+          "PositionRemuneration": [
+            {
+              "MinimumRange": "49582.00",
+              "MaximumRange": "64461.00",
+              "RateIntervalCode": "Per Year"
+            }
+          ],
+          "PublicationStartDate": "2026-07-09",
+          "ApplicationCloseDate": "2026-07-20",
+          "PositionURI": "https://www.usajobs.gov/job/789456100",
+          "UserArea": {
+            "Details": {
+              "JobSummary": "Provide Tier 1/2 help desk support, Active Directory account resets, and desktop support for VA staff. Security+ or A+ certification preferred.",
+              "HiringPath": ["Veterans", "Public"]
+            }
+          }
+        }
+      },
+      {
+        "MatchedObjectId": "789456101",
+        "MatchedObjectDescriptor": {
+          "PositionID": "DE-12346-CHI",
+          "PositionTitle": "Supervisory IT Specialist (Systems Analysis) - Director",
+          "OrganizationName": "Department of Homeland Security",
+          "PositionLocationDisplay": "Chicago, Illinois",
+          "PositionRemuneration": [
+            {
+              "MinimumRange": "120000.00",
+              "MaximumRange": "155000.00",
+              "RateIntervalCode": "Per Year"
+            }
+          ],
+          "PublicationStartDate": "2026-06-01",
+          "ApplicationCloseDate": "2026-07-15",
+          "PositionURI": "https://www.usajobs.gov/job/789456101",
+          "UserArea": {
+            "Details": {
+              "JobSummary": "Lead a team of systems analysts overseeing enterprise architecture and directing IT strategy.",
+              "HiringPath": ["Public"]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

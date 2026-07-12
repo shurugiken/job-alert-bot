@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "id": 5551001,
+      "title": "IT Help Desk Technician I",
+      "location": { "name": "Dallas, TX" },
+      "absolute_url": "https://boards.greenhouse.io/examplecorp/jobs/5551001",
+      "updated_at": "2026-07-09T12:00:00-05:00",
+      "content": "<p>Support Tier 1 tickets, reset Active Directory passwords, and assist with M365 onboarding. Entry level, A+ certification a plus.</p>",
+      "departments": [{ "name": "IT Operations" }]
+    },
+    {
+      "id": 5551002,
+      "title": "Director of IT Infrastructure",
+      "location": { "name": "Dallas, TX" },
+      "absolute_url": "https://boards.greenhouse.io/examplecorp/jobs/5551002",
+      "updated_at": "2026-06-20T12:00:00-05:00",
+      "content": "<p>Own the strategic roadmap for infrastructure across all offices. 10+ years leadership experience.</p>",
+      "departments": [{ "name": "IT Operations" }]
+    }
+  ]
+}

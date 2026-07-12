@@ -1,0 +1,67 @@
+# Job Alert Bot configuration
+# Metros, keywords, and per-source knobs. Secrets live in .env / environment, never here.
+#
+# This file ships as a TEMPLATE. The values below (metro, keywords, ATS
+# targets) are illustrative defaults — edit them for your own job search
+# before running the bot for real.
+
+keywords:
+  - "help desk"
+  - "service desk"
+  - "desktop support"
+  - "IT support technician"
+  - "field tech"
+  - "junior sysadmin"
+  - "NOC technician"
+  - "SOC analyst tier 1"
+
+metros:
+  - name: "Austin, Texas"
+    usajobs_location: "Austin, Texas"
+    adzuna_where: "Austin, TX"
+    serpapi_location: "Austin, Texas"
+    match_keywords: ["austin", "tx", "texas", "round rock", "remote"]
+  # Add more metros by copying the block above. Example (commented out):
+  # - name: "Denver, Colorado"
+  #   usajobs_location: "Denver, Colorado"
+  #   adzuna_where: "Denver, CO"
+  #   serpapi_location: "Denver, Colorado"
+  #   match_keywords: ["denver", "co", "colorado", "aurora", "boulder"]
+
+usajobs:
+  # Standard federal IT occupational series (illustrative defaults — edit to
+  # taste). 2210 = IT Specialist, 0391 = Telecommunications, 0392 = General
+  # Telecommunications.
+  occupational_series: "2210;0391;0392"  # USAJobs multi-value separator is ';' — commas return 0 results
+  results_per_page: 500
+  min_interval_hours: 6
+
+adzuna:
+  max_days_old: 2
+  results_per_page: 50
+  category: "it-jobs"
+  min_interval_hours: 2
+
+serpapi:
+  max_calls_per_day: 4
+  min_interval_hours: 2
+
+ats_boards:
+  min_interval_hours: 2
+  # Target company tokens for Greenhouse/Lever boards. Ships with two
+  # placeholder examples — replace with real companies you want to track
+  # directly (see README "Adding ATS targets").
+  targets:
+    - name: "Example Corp"
+      type: "greenhouse"   # or "lever"
+      token: "examplecorp" # the company's board token/slug
+    - name: "Acme Inc"
+      type: "lever"
+      token: "acme-inc"
+
+scoring:
+  threshold: 40
+
+telegram:
+  parse_mode: "HTML"
+  max_message_chars: 3900
