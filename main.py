@@ -25,6 +25,7 @@ from typing import Any
 
 import yaml
 
+from request_errors import describe_error
 from score import score_job
 from store import JobRecord, Store
 import notify
@@ -214,7 +215,8 @@ def run_source(
         fetch_fn = SIMPLE_SOURCES[source]
         return fetch_fn(config, dry_run, FIXTURES_DIR, env)
     except Exception as exc:  # noqa: BLE001 - one source must never kill the run
-        print(f"[main] Unhandled error running source '{source}': {exc}", file=sys.stderr)
+        label = source if source in ALL_SOURCE_NAMES else "unknown source"
+        print(f"[main] Unhandled error running {label}: {describe_error(exc)}", file=sys.stderr)
         return []
 
 

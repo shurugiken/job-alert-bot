@@ -15,6 +15,7 @@ from typing import Any
 
 import requests
 
+from request_errors import describe_error
 from store import JobRecord
 
 API_URL = "https://api.adzuna.com/v1/api/jobs/us/search/1"
@@ -111,7 +112,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
     app_key = env.get("ADZUNA_APP_KEY", "")
 
     all_records: list[JobRecord] = []
-    for metro in config.get("metros", []):
+    for index, metro in enumerate(config.get("metros", []), start=1):
         where = metro.get("adzuna_where", "")
         metro_name = metro.get("name", "")
         try:
@@ -120,7 +121,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
             else:
                 if not app_id or not app_key:
                     print(
-                        f"[adzuna] Missing ADZUNA_APP_ID/ADZUNA_APP_KEY, skipping {metro_name}",
+                        f"[adzuna] Missing ADZUNA_APP_ID/ADZUNA_APP_KEY, skipping metro {index}",
                         file=sys.stderr,
                     )
                     continue
@@ -129,7 +130,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
                 )
             all_records.extend(_parse_response(payload, metro_name))
         except Exception as exc:  # noqa: BLE001 - one source must never kill the run
-            print(f"[adzuna] Error fetching {metro_name}: {exc}", file=sys.stderr)
+            print(f"[adzuna] Fetch failed: {describe_error(exc)}", file=sys.stderr)
             continue
 
     return all_records

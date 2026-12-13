@@ -17,6 +17,7 @@ from typing import Any
 
 import requests
 
+from request_errors import describe_error
 from store import JobRecord, Store
 
 API_URL = "https://serpapi.com/search"
@@ -111,7 +112,7 @@ def fetch(
     today = date.today().isoformat()
 
     all_records: list[JobRecord] = []
-    for metro in config.get("metros", []):
+    for index, metro in enumerate(config.get("metros", []), start=1):
         location = metro.get("serpapi_location", "")
         metro_name = metro.get("name", "")
         try:
@@ -120,7 +121,7 @@ def fetch(
             else:
                 if not api_key:
                     print(
-                        f"[serpapi] Missing SERPAPI_KEY, skipping {metro_name}",
+                        f"[serpapi] Missing SERPAPI_KEY, skipping metro {index}",
                         file=sys.stderr,
                     )
                     continue
@@ -129,7 +130,7 @@ def fetch(
                 if current_count >= max_calls_per_day:
                     print(
                         f"[serpapi] Daily budget ({max_calls_per_day}) reached, "
-                        f"skipping {metro_name}",
+                        f"skipping metro {index}",
                         file=sys.stderr,
                     )
                     continue
@@ -139,7 +140,7 @@ def fetch(
 
             all_records.extend(_parse_response(payload, metro_name))
         except Exception as exc:  # noqa: BLE001 - one source must never kill the run
-            print(f"[serpapi] Error fetching {metro_name}: {exc}", file=sys.stderr)
+            print(f"[serpapi] Fetch failed: {describe_error(exc)}", file=sys.stderr)
             continue
 
     return all_records

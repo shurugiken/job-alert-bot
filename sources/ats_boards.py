@@ -20,6 +20,7 @@ from typing import Any
 
 import requests
 
+from request_errors import describe_error
 from store import JobRecord
 
 GREENHOUSE_URL_TMPL = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
@@ -151,7 +152,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
         return []
 
     all_records: list[JobRecord] = []
-    for target in targets:
+    for index, target in enumerate(targets, start=1):
         name = target.get("name", "unknown")
         board_type = target.get("type", "")
         token = target.get("token", "")
@@ -169,9 +170,12 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
                     payload = _fetch_lever_live(token)
                 all_records.extend(_parse_lever(payload, name, metros))
             else:
-                print(f"[ats_boards] Unknown board type '{board_type}' for {name}", file=sys.stderr)
+                print(
+                    f"[ats_boards] Unknown board type for target {index}. Set type to greenhouse or lever.",
+                    file=sys.stderr,
+                )
         except Exception as exc:  # noqa: BLE001 - one source must never kill the run
-            print(f"[ats_boards] Error fetching {name} ({board_type}): {exc}", file=sys.stderr)
+            print(f"[ats_boards] Fetch failed: {describe_error(exc)}", file=sys.stderr)
             continue
 
     return all_records

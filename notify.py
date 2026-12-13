@@ -14,6 +14,8 @@ from typing import Optional
 
 import requests
 
+from request_errors import describe_error
+
 TELEGRAM_API_BASE = "https://api.telegram.org"
 
 
@@ -87,7 +89,7 @@ def send_digest(
     """Send (or print) the digest for the given job rows.
 
     Returns True if the digest was delivered (via Telegram or stdout print),
-    False only if rows was empty (nothing to send).
+    False if there was nothing to send or the Telegram request failed.
     """
     lines = build_digest(rows)
     if not lines:
@@ -117,6 +119,6 @@ def send_digest(
             )
             resp.raise_for_status()
         except requests.RequestException as exc:
-            print(f"[notify] Telegram send failed: {exc}", file=sys.stderr)
+            print(f"[notify] Telegram send failed: {describe_error(exc)}", file=sys.stderr)
             return False
     return True

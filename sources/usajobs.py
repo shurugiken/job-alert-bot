@@ -14,6 +14,7 @@ from typing import Any
 
 import requests
 
+from request_errors import describe_error
 from store import JobRecord
 
 API_URL = "https://data.usajobs.gov/api/search"
@@ -138,7 +139,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
     api_key = env.get("USAJOBS_API_KEY", "")
 
     all_records: list[JobRecord] = []
-    for metro in config.get("metros", []):
+    for index, metro in enumerate(config.get("metros", []), start=1):
         location_name = metro.get("usajobs_location", "")
         metro_name = metro.get("name", "")
         try:
@@ -147,7 +148,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
             else:
                 if not email or not api_key:
                     print(
-                        f"[usajobs] Missing USAJOBS_EMAIL/USAJOBS_API_KEY, skipping {metro_name}",
+                        f"[usajobs] Missing USAJOBS_EMAIL/USAJOBS_API_KEY, skipping metro {index}",
                         file=sys.stderr,
                     )
                     continue
@@ -160,7 +161,7 @@ def fetch(config: dict[str, Any], dry_run: bool, fixtures_dir: Path, env: dict[s
                 )
             all_records.extend(_parse_response(payload, metro_name))
         except Exception as exc:  # noqa: BLE001 - one source must never kill the run
-            print(f"[usajobs] Error fetching {metro_name}: {exc}", file=sys.stderr)
+            print(f"[usajobs] Fetch failed: {describe_error(exc)}", file=sys.stderr)
             continue
 
     return all_records
